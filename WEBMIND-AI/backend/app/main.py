@@ -1,3 +1,4 @@
+import os
 import logging
 from fastapi import FastAPI
 from sqlalchemy import text
@@ -10,7 +11,18 @@ from app.routes import auth, tasks, modules
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title=settings.app_name, version="1.0.0", description="WEBMIND AI — AI-assisted multi-agent research workspace.")
-origins = list(dict.fromkeys([settings.frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173"]))
+
+# Optional extra origin(s) from the FRONTEND_URL environment variable (comma-separated)
+extra_origins = [o.strip().rstrip("/") for o in os.getenv("FRONTEND_URL", "").split(",") if o.strip()]
+
+origins = list(dict.fromkeys([
+    settings.frontend_origin,
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://frontend-five-chi-amns7o0ndp.vercel.app",
+    *extra_origins,
+]))
+
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Authorization", "Content-Type"])
 app.include_router(auth.router); app.include_router(tasks.router); app.include_router(modules.router)
 
