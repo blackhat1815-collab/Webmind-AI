@@ -44,6 +44,19 @@ const info = {
   ]
 }
 
+// Custom rendering for the Markdown report:
+// tables scroll sideways inside the panel, links open in a new tab.
+const markdownComponents = {
+  table: ({ node, ...props }) => (
+    <div className="table-scroll">
+      <table {...props} />
+    </div>
+  ),
+  a: ({ node, ...props }) => (
+    <a {...props} target="_blank" rel="noopener noreferrer" />
+  ),
+}
+
 export default function Module() {
   const { moduleId } = useParams()
 
@@ -247,6 +260,7 @@ export default function Module() {
 
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
+                    components={markdownComponents}
                   >
                     {report}
                   </ReactMarkdown>
@@ -297,7 +311,7 @@ export default function Module() {
                 </small>
               )}
 
-              {/* Sources */}
+              {/* Sources (numbered to match [1], [2] citations in the report) */}
 
               {sources.length > 0 && (
 
@@ -308,6 +322,8 @@ export default function Module() {
                   {sources.map((source, index) => (
 
                     <p key={index}>
+
+                      <span className="source-num">[{index + 1}]</span>{' '}
 
                       <a
                         href={source.url}

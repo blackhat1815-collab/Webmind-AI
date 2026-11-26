@@ -1,0 +1,44 @@
+/* ===== Module report styling ===== */
+.webpilot-report{margin-top:18px;color:#d5dbea;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.webpilot-report h1,.webpilot-report h2{font:600 18px 'Space Grotesk';margin:26px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:#f1f5f9}
+.webpilot-report h1:first-child,.webpilot-report h2:first-child{margin-top:4px}
+.webpilot-report h3{font:600 14px 'Space Grotesk';margin:20px 0 8px;color:#c4b5fd}
+.webpilot-report p{margin:8px 0}
+.webpilot-report ul,.webpilot-report ol{padding-left:20px;margin:8px 0 14px}
+.webpilot-report ul{list-style:disc}
+.webpilot-report ol{list-style:decimal}
+.webpilot-report li{margin:5px 0}
+.webpilot-report li::marker{color:#8b5cf6}
+.webpilot-report strong{color:#f8fafc;font-weight:600}
+.webpilot-report a{color:#a78bfa;text-decoration:underline;text-underline-offset:3px}
+.webpilot-report a:hover{color:#c4b5fd}
+.webpilot-report blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid #8b5cf6;background:#8b5cf610;border-radius:0 8px 8px 0;color:#cbd5e1}
+.webpilot-report hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.webpilot-report code{font:11px 'DM Mono',monospace;background:#ffffff10;padding:2px 6px;border-radius:5px}
+
+/* Tables scroll sideways inside the panel instead of being cut off */
+.table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#0a1020}
+.webpilot-report table{width:100%;min-width:480px;border-collapse:collapse;font-size:12px;line-height:1.55}
+.webpilot-report th,.webpilot-report td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #ffffff10}
+.webpilot-report th{background:#8b5cf614;color:#ddd6fe;font:500 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.webpilot-report tr:last-child td{border-bottom:0}
+.webpilot-report tbody tr:hover td{background:#ffffff05}
+.table-scroll::-webkit-scrollbar{height:8px}
+.table-scroll::-webkit-scrollbar-thumb{background:#8b5cf655;border-radius:8px}
+
+/* Website info, notices, extracted text */
+.website-info{margin:16px 0 4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#ffffff05}
+.website-info h3{margin:0 0 6px}
+.website-info a{color:#a78bfa;font-size:11px;word-break:break-all;text-decoration:underline}
+.extracted-content{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff04}
+.extracted-content summary{cursor:pointer;color:#a78bfa;font-size:11px}
+.report-notice{margin:16px 0 0;padding:11px 13px;border-radius:8px;background:#fbbf2410;color:#e7c979;font-size:11px;line-height:1.6}
+.report-limitations{display:block;margin-top:16px;color:#718097;font-size:10px;line-height:1.6}
+
+/* Sources */
+.report-sources{margin-top:22px;padding-top:6px;border-top:1px solid var(--line)}
+.report-sources h3{margin:16px 0 10px}
+.report-sources p{margin:7px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.report-sources a{color:#a78bfa;text-decoration:underline;text-underline-offset:3px}
+.report-sources a:hover{color:#c4b5fd}
+.report-sources .source-num{color:#8b5cf6;font:10px 'DM Mono',monospace;margin-right:4px}
