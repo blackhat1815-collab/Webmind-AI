@@ -23,7 +23,15 @@ origins = list(dict.fromkeys([
     *extra_origins,
 ]))
 
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Authorization", "Content-Type"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    # Allows every Vercel address of this project (production, branch and per-deployment URLs)
+    allow_origin_regex=r"https://frontend-[a-z0-9-]+\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 app.include_router(auth.router); app.include_router(tasks.router); app.include_router(modules.router)
 
 @app.get("/")
